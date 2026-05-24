@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ByteLab</title>
+    <link rel="icon" type="image/jpg" href="assets/ByteLab.jpg" />
+
+    <!-- Font Awesome Pro v7.2.0 Light Stack -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/fontawesome.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/solid.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/regular.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/light.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rizmyabdulla/fontawesome-pro@main/releases/v7.2.0/css/brands.css"
+    />
+
+    <!-- Tailwind CSS CDN Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/custom.css" />
+
+    <style>
+      .video-carousel-track {
+        display: flex;
+        gap: 1.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .video-carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+      .video-card {
+        flex: 0 0 85%;
+        scroll-snap-align: start;
+      }
+      @media (min-width: 768px) {
+        .video-card {
+          flex: 0 0 calc(50% - 0.75rem);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="antialiased subpixel-antialiased [text-rendering:optimizeLegibility] bg-[#fafafa] text-[#1f1f1f] flex flex-col min-h-screen"
+  >
+    <!-- Sticky Soft Navbar -->
+    <nav
+      class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100"
+    >
+      <div
+        class="max-w-6xl mx-auto px-8 h-20 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center">
+          <span
+            class="brand-logo text-4xl font-bold text-gray-900 tracking-wider"
+            >BYTELAB</span
+          >
+        </a>
+        <div class="flex items-center space-x-8 text-base font-medium">
+          <a
+            href="index.html"
+            class="text-gray-900 font-semibold border-b-2 border-gray-900 pb-1"
+            >Home</a
+          >
+          <a
+            href="guides.html"
+            class="text-gray-500 hover:text-gray-900 transition-colors"
+            >Guides</a
+          >
+          <a
+            href="downloads.html"
+            class="text-gray-500 hover:text-gray-900 transition-colors"
+            >Downloads</a
+          >
+          <a
+            href="about.html"
+            class="text-gray-500 hover:text-gray-900 transition-colors"
+            >About</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Large Minimalist Hero -->
+    <header class="py-28 max-w-4xl mx-auto px-8 text-center">
+      <h1
+        class="text-5xl sm:text-6xl font-bold text-gray-900 tracking-tight leading-none mb-6"
+      >
+        Clean Android Documentation.
+      </h1>
+      <p
+        class="text-gray-500 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10"
+      >
+        A minimalist space hosting streamlined, step-by-step guides for custom
+        ROM configurations, GSI deployment, and low-level firmware
+        optimizations.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+        <a
+          href="guides.html"
+          class="w-full sm:w-auto bg-gray-900 hover:bg-gray-800 text-white text-sm font-medium px-6 py-3.5 rounded-xl transition-colors shadow-sm"
+        >
+          Explore Blueprint Registry
+        </a>
+        <a
+          href="downloads.html"
+          class="w-full sm:w-auto bg-white hover:bg-gray-50 text-gray-800 text-sm font-medium px-6 py-3.5 rounded-xl border border-gray-200 transition-colors"
+        >
+          Platform Tools
+        </a>
+      </div>
+    </header>
+
+    <!-- Visual Laboratory Carousel (Looping Video Display) -->
+    <section class="max-w-6xl w-full mx-auto px-8 pb-24">
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">
+          Interactive Terminal Demonstrations
+        </h2>
+        <div class="flex gap-2 text-gray-500 text-base">
+          <span
+            class="px-3 py-1.5 rounded bg-white border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors"
+            ><i class="fa-light fa-chevron-left"></i
+          ></span>
+          <span
+            class="px-3 py-1.5 rounded bg-white border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors"
+            ><i class="fa-light fa-chevron-right"></i
+          ></span>
+        </div>
+      </div>
+
+      <!-- Carousel Container Track -->
+      <div class="video-carousel-track">
+        <!-- Video Item 1 -->
+        <div class="video-card premium-panel rounded-2xl overflow-hidden group">
+          <div class="relative aspect-video bg-gray-100">
+            <!-- Replace source path or add target parameters here -->
+            <video
+              class="w-full h-full object-cover"
+              autoplay
+              loop
+              muted
+              playsinline
+              poster="assets/images/placeholder-thumbnail-1.jpg"
+            >
+              <source src="assets/video/your-video-1.mp4" type="video/mp4" />
+            </video>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+            ></div>
+            <span
+              class="absolute top-4 left-4 text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-white/90 rounded text-gray-900 backdrop-blur-sm"
+              >01 // Video Index Label</span
+            >
+          </div>
+          <div class="p-6 bg-white">
+            <h4 class="text-lg font-bold text-gray-900">
+              This is a Video Title
+            </h4>
+            <p class="text-sm text-gray-500 mt-1.5 leading-relaxed">
+              This is a short text block description space where you can explain
+              what is happening inside the video media element above.
+            </p>
+          </div>
+        </div>
+
+        <!-- Video Item 2 -->
+        <div class="video-card premium-panel rounded-2xl overflow-hidden group">
+          <div class="relative aspect-video bg-gray-100">
+            <video
+              class="w-full h-full object-cover"
+              autoplay
+              loop
+              muted
+              playsinline
+              poster="assets/images/placeholder-thumbnail-2.jpg"
+            >
+              <source src="assets/video/your-video-2.mp4" type="video/mp4" />
+            </video>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+            ></div>
+            <span
+              class="absolute top-4 left-4 text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-white/90 rounded text-gray-900 backdrop-blur-sm"
+              >02 // Video Index Label</span
+            >
+          </div>
+          <div class="p-6 bg-white">
+            <h4 class="text-lg font-bold text-gray-900">
+              This is a Video Title
+            </h4>
+            <p class="text-sm text-gray-500 mt-1.5 leading-relaxed">
+              This is a short text block description space where you can explain
+              what is happening inside the video media element above.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlighted Core Profiles Matrix -->
+    <section class="max-w-6xl mx-auto px-8 pb-32 w-full">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Grid Item 1 -->
+        <div
+          class="premium-panel rounded-2xl p-8 flex flex-col justify-between hover:shadow-md transition-all duration-300"
+        >
+          <div>
+            <div
+              class="inline-block text-xs font-bold tracking-wider px-3 py-1.5 rounded-lg bg-pastel-blue text-blue-600 border border-transparent"
+            >
+              TAG LABEL
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mt-6 mb-2">
+              This is a Section Heading
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              This is a basic description block to describe what assets or
+              documentation guidelines live behind this specific link card
+              reference.
+            </p>
+          </div>
+          <a
+            href="#"
+            class="text-sm font-semibold text-gray-900 hover:text-blue-600 mt-6 inline-flex items-center gap-1 transition-colors"
+          >
+            Action link placeholder
+            <i class="fa-light fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Grid Item 2 -->
+        <div
+          class="premium-panel rounded-2xl p-8 flex flex-col justify-between hover:shadow-md transition-all duration-300"
+        >
+          <div>
+            <div
+              class="inline-block text-xs font-bold tracking-wider px-3 py-1.5 rounded-lg bg-pastel-purple text-purple-600 border border-transparent"
+            >
+              TAG LABEL
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mt-6 mb-2">
+              This is a Section Heading
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              This is a basic description block to describe what assets or
+              documentation guidelines live behind this specific link card
+              reference.
+            </p>
+          </div>
+          <a
+            href="#"
+            class="text-sm font-semibold text-gray-900 hover:text-purple-600 mt-6 inline-flex items-center gap-1 transition-colors"
+          >
+            Action link placeholder
+            <i class="fa-light fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Grid Item 3 -->
+        <div
+          class="premium-panel rounded-2xl p-8 flex flex-col justify-between hover:shadow-md transition-all duration-300"
+        >
+          <div>
+            <div
+              class="inline-block text-xs font-bold tracking-wider px-3 py-1.5 rounded-lg bg-pastel-cyan text-cyan-700 border border-transparent"
+            >
+              TAG LABEL
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mt-6 mb-2">
+              This is a Section Heading
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              This is a basic description block to describe what assets or
+              documentation guidelines live behind this specific link card
+              reference.
+            </p>
+          </div>
+          <a
+            href="#"
+            class="text-sm font-semibold text-gray-900 hover:text-cyan-700 mt-6 inline-flex items-center gap-1 transition-colors"
+          >
+            Action link placeholder
+            <i class="fa-light fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Minimalist Footer -->
+    <footer class="mt-auto w-full bg-white border-t border-gray-100 py-12">
+      <div
+        class="max-w-6xl mx-auto px-8 flex flex-col space-y-6 sm:space-y-0 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div class="flex flex-col space-y-2">
+          <div class="flex items-center space-x-3">
+            <span
+              class="brand-logo text-3xl font-bold tracking-wider text-gray-900"
+              >BYTELAB</span
+            >
+            <span class="text-sm text-gray-500 font-medium"
+              >/ An Eightworks Platform</span
+            >
+          </div>
+          <p class="text-sm text-gray-500">
+            © 2026 Eightworks. Open-source development architecture framework.
+          </p>
+        </div>
+
+        <div
+          class="flex items-center space-x-8 text-sm text-gray-500 font-medium"
+        >
+          <a href="privacy.html" class="hover:text-gray-900 transition-colors"
+            >Privacy Policy</a
+          >
+          <a href="terms.html" class="hover:text-gray-900 transition-colors"
+            >Terms of Service</a
+          >
+          <div class="flex space-x-5 border-l border-gray-200 pl-8 text-base">
+            <a
+              href="#"
+              class="hover:text-gray-900 transition-colors"
+              title="GitHub"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+            <a
+              href="#"
+              class="hover:text-gray-900 transition-colors"
+              title="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a
+              href="https://www.youtube.com/@ByteLabSolutions"
+              class="hover:text-gray-900 transition-colors"
+              title="YouTube"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
