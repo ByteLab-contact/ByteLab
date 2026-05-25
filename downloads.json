@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Platform Tools SDK (ADB/Fastboot)",
+    "description": "Official core dependency binaries required to route background automation protocols and device debugging interfaces.",
+    "category": "adb",
+    "size": "12.4 MB",
+    "version": "r34.0.4",
+    "date": "2026-04-12",
+    "downloadUrl": "https://example.com/files/platform-tools.zip"
+  },
+  {
+    "title": "Debloat Automation Action Tool Pack",
+    "description": "Powershell shell scripts targeting automated system dependency component cleanups over connected interfaces safely.",
+    "category": "script",
+    "size": "45 KB",
+    "version": "v2.1",
+    "date": "2026-05-01",
+    "downloadUrl": "https://example.com/files/debloat-script.ps1"
+  },
+  {
+    "title": "System Recovery Suite Utilities",
+    "description": "Diagnostic runtime executable toolbox binaries designed to extract telemetry log values from structural kernel trees.",
+    "category": "tool",
+    "size": "8.1 MB",
+    "version": "v1.0.8",
+    "date": "2026-05-18",
+    "downloadUrl": "https://example.com/files/recovery-suite.exe"
+  }
+]

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Downloads - ByteLab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .font-logo {
+        font-family: "Bebas Neue", sans-serif;
+        letter-spacing: 0.03em;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Premium Scrollbar Custom Engine Container styling matching master application */
+      @media (pointer: fine) {
+        ::-webkit-scrollbar {
+          width: 8px;
+          height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+          background: #fafafa;
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #e4e4e7;
+          border-radius: 10px;
+          border: 2px solid #fafafa;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #d4d4d8;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#fafafa] text-gray-900 flex flex-col min-h-screen antialiased overflow-x-hidden"
+  >
+    <header
+      class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+      >
+        <div class="flex items-center space-x-6 md:space-x-12">
+          <a
+            href="index.html"
+            class="font-logo text-2xl sm:text-3xl text-gray-900 transform scale-y-110 origin-left inline-block hover:opacity-80 transition"
+          >
+            ByteLab
+          </a>
+          <nav
+            class="hidden sm:flex items-center space-x-6 md:space-x-8 text-sm font-medium text-gray-500"
+          >
+            <a
+              href="index.html"
+              class="hover:text-gray-900 px-1 py-5 transition"
+              >Home</a
+            >
+            <a
+              href="guides.html"
+              class="hover:text-gray-900 px-1 py-5 transition"
+              >Guides</a
+            >
+            <a
+              href="#"
+              class="text-gray-900 border-b-2 border-gray-900 px-1 py-5"
+              >Downloads</a
+            >
+          </nav>
+        </div>
+        <div class="flex items-center space-x-2 sm:space-x-4">
+          <button
+            class="bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold px-3 sm:px-4 py-2 rounded-md transition shadow-sm"
+          >
+            Action Button
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main
+      class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16"
+    >
+      <section class="mb-8 sm:mb-10 text-left">
+        <h1
+          class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 mb-2"
+        >
+          Resource Archive
+        </h1>
+        <p class="text-gray-500 text-xs sm:text-sm max-w-xl leading-relaxed">
+          Instantly search and pull verified automation scripts, configurations,
+          package dependencies, and tools referenced inside our tech guides.
+        </p>
+      </section>
+
+      <section class="relative w-full mb-8 flex items-center">
+        <input
+          type="text"
+          id="main-file-search"
+          placeholder="Type to search archive files (e.g., adb, script, tools)..."
+          class="w-full bg-white text-sm text-gray-900 pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 focus:outline-none focus:border-gray-400 focus:ring-1 focus:ring-gray-200 transition shadow-xs"
+        />
+        <i
+          class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"
+        ></i>
+      </section>
+
+      <section id="downloads-container" class="space-y-3 w-full"></section>
+    </main>
+
+    <footer
+      class="bg-white border-t border-gray-100 py-8 sm:py-12 text-[11px] sm:text-xs text-gray-400 mt-auto"
+    >
+      <div
+        class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left"
+      >
+        <div
+          class="flex flex-col sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-3"
+        >
+          <span
+            class="font-logo text-xl text-gray-900 transform scale-y-110 origin-left inline-block select-none"
+            >ByteLab</span
+          >
+          <span>&copy; 2026 EightWorks. All files open-source.</span>
+        </div>
+        <div
+          class="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 font-medium"
+        >
+          <a href="#" class="hover:text-gray-900 transition"
+            >Terms of Service</a
+          >
+          <a href="#" class="hover:text-gray-900 transition">Privacy Policy</a>
+          <a href="#" class="hover:text-gray-900 transition">Acceptable Use</a>
+          <a href="#" class="hover:text-gray-900 transition">DMCA</a>
+          <a href="#" class="hover:text-gray-900 transition">Disclaimer</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="downloads.js"></script>
+  </body>
+</html>

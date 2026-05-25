@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guides - ByteLab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .font-logo {
+        font-family: "Bebas Neue", sans-serif;
+        letter-spacing: 0.03em;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Responsive Premium Scrollbar */
+      @media (pointer: fine) {
+        ::-webkit-scrollbar {
+          width: 8px;
+          height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+          background: #fafafa;
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #e4e4e7;
+          border-radius: 10px;
+          border: 2px solid #fafafa;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #d4d4d8;
+        }
+      }
+      /* Hide scrollbars for container areas while keeping functionality */
+      .scrollbar-none::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#fafafa] text-gray-900 flex flex-col min-h-screen antialiased overflow-x-hidden"
+  >
+    <header
+      class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+      >
+        <div class="flex items-center space-x-6 md:space-x-12">
+          <a
+            href="index.html"
+            class="font-logo text-2xl sm:text-3xl text-gray-900 transform scale-y-110 origin-left inline-block hover:opacity-80 transition"
+          >
+            ByteLab
+          </a>
+          <nav
+            class="hidden sm:flex items-center space-x-6 md:space-x-8 text-sm font-medium text-gray-500"
+          >
+            <a
+              href="index.html"
+              class="hover:text-gray-900 px-1 py-5 transition"
+              >Home</a
+            >
+            <a
+              href="#"
+              class="text-gray-900 border-b-2 border-gray-900 px-1 py-5"
+              >Guides</a
+            >
+            <a
+              href="downloads.html"
+              class="hover:text-gray-900 px-1 py-5 transition"
+              >Downloads</a
+            >
+          </nav>
+        </div>
+        <div class="flex items-center space-x-2 sm:space-x-4">
+          <button
+            onclick="toggleSearchSidebar()"
+            class="text-gray-400 hover:text-gray-600 transition p-2 focus:outline-none"
+          >
+            <i class="fa-solid fa-magnifying-glass text-base"></i>
+          </button>
+          <button
+            class="bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold px-3 sm:px-4 py-2 rounded-md transition shadow-sm"
+          >
+            Action Button
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="sidebar-backdrop"
+      onclick="toggleSearchSidebar()"
+      class="fixed inset-0 bg-black/10 backdrop-blur-xs z-50 opacity-0 pointer-events-none transition-opacity duration-300"
+    ></div>
+    <div
+      id="search-sidebar"
+      class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white border-l border-l-gray-100 z-50 translate-x-full transition-transform duration-300 ease-out shadow-2xl p-6 flex flex-col"
+    >
+      <div class="flex items-center justify-between mb-8">
+        <span
+          id="search-hub-title"
+          class="text-xs font-bold uppercase tracking-widest text-gray-400"
+          >Search Hub</span
+        >
+        <button
+          onclick="toggleSearchSidebar()"
+          class="text-gray-400 hover:text-gray-600 p-2 transition focus:outline-none"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="relative w-full mb-6">
+        <input
+          type="text"
+          id="sidebar-search-input"
+          placeholder="Search tech guides..."
+          class="w-full bg-gray-50 text-sm text-gray-900 pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-gray-400 focus:bg-white transition"
+        />
+        <i
+          class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-gray-400 text-xs"
+        ></i>
+      </div>
+      <div class="flex-grow">
+        <h4
+          id="suggested-topics-title"
+          class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-3"
+        >
+          Suggested Topics
+        </h4>
+        <div id="suggestions-container" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <main
+      class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16"
+    >
+      <section class="mb-8 sm:mb-10">
+        <h1
+          id="directory-title"
+          class="text-3xl font-bold tracking-tight text-gray-900 mb-2"
+        ></h1>
+        <p
+          id="directory-desc"
+          class="text-gray-500 text-xs sm:text-sm max-w-xl leading-relaxed"
+        ></p>
+      </section>
+
+      <section
+        id="category-filters"
+        class="border-b border-gray-200 mb-10 overflow-x-auto whitespace-nowrap scrollbar-none flex space-x-6 text-xs sm:text-sm font-medium"
+      ></section>
+
+      <section
+        id="guides-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      ></section>
+    </main>
+
+    <footer
+      class="bg-white border-t border-gray-100 py-8 sm:py-12 text-[11px] sm:text-xs text-gray-400 mt-auto"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-center md:text-left"
+      >
+        <div
+          class="flex flex-col sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-3"
+        >
+          <span
+            class="font-logo text-xl text-gray-900 transform scale-y-110 origin-left inline-block select-none"
+            >ByteLab</span
+          >
+          <span>&copy; 2026 EightWorks. All rights reserved.</span>
+        </div>
+        <div
+          class="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 font-medium"
+        >
+          <a href="#" class="hover:text-gray-900 transition"
+            >Terms of Service</a
+          >
+          <a href="#" class="hover:text-gray-900 transition">Privacy Policy</a>
+          <a href="#" class="hover:text-gray-900 transition">Acceptable Use</a>
+          <a href="#" class="hover:text-gray-900 transition">DMCA</a>
+          <a href="#" class="hover:text-gray-900 transition">Disclaimer</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleSearchSidebar() {
+        const sidebar = document.getElementById("search-sidebar");
+        const backdrop = document.getElementById("sidebar-backdrop");
+        const inputField = document.getElementById("sidebar-search-input");
+        const body = document.body;
+
+        if (sidebar.classList.contains("translate-x-full")) {
+          sidebar.classList.remove("translate-x-full");
+          backdrop.classList.remove("opacity-0", "pointer-events-none");
+          backdrop.classList.add("opacity-100");
+          body.classList.add("overflow-hidden");
+          setTimeout(() => inputField.focus(), 200);
+        } else {
+          sidebar.classList.add("translate-x-full");
+          backdrop.classList.remove("opacity-100");
+          backdrop.classList.add("opacity-0", "pointer-events-none");
+          body.classList.remove("overflow-hidden");
+        }
+      }
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
